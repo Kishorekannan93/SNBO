@@ -1,0 +1,43 @@
+<!-- backend/static/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SNBO — Login</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg">
+  <div class="login-card">
+    <h1>SNBO v1.0</h1>
+    <p>Smart Network Bandwidth Optimizer</p>
+    <input id="username" placeholder="username" value="admin" />
+    <input id="password" placeholder="password" type="password" value="password" />
+    <button id="btnLogin">Login</button>
+    <p class="muted">Use admin / password (demo)</p>
+  </div>
+
+<script>
+document.getElementById("btnLogin").onclick = async () => {
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+  try {
+    const res = await fetch("/api/login", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({username:u, password:p})
+    });
+    const j = await res.json();
+    if (j.token) {
+      localStorage.setItem("snbo_token", j.token);
+      window.location.href = "/dashboard";
+    } else {
+      alert("Login failed");
+    }
+  } catch(e) {
+    console.error(e);
+    window.location.href = "/dashboard";
+  }
+}
+</script>
+</body>
+</html>

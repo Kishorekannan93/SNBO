@@ -1,0 +1,48 @@
+<!-- backend/static/dashboard.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>SNBO — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg">
+  <nav class="topbar">
+    <div class="brand">SNBO v1.0 — Smart Network Bandwidth Optimizer</div>
+    <div class="actions">
+      <button id="btnExport">Export CSV</button>
+      <button id="btnAdd">Add Flow</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="left">
+      <div class="card">
+        <h3>Live Bandwidth Trend (simulated)</h3>
+        <canvas id="lineChart"></canvas>
+      </div>
+      <div class="card">
+        <h3>Priority Distribution</h3>
+        <canvas id="pieChart" style="max-width:360px;"></canvas>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <h3>Active Flows</h3>
+        <div id="flowsList" class="flows-list"></div>
+      </div>
+      <div class="card ai-panel">
+        <h3>AI Prediction (Ad-hoc)</h3>
+        <p>Enter custom flows (JSON array) to run prediction.</p>
+        <textarea id="predictInput" rows="6">[{"app_type":"video","usage_mbps":25,"congestion":0.6,"latency_sensitivity":0.6,"packet_loss":0.01,"active_users":1}]</textarea>
+        <button id="btnPredict">Run Prediction</button>
+        <pre id="predictOut"></pre>
+      </div>
+    </section>
+  </main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
